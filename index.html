@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Shahin — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2eb;
+    --accent: #c8402a;
+    --accent2: #2a4cc8;
+    --muted: #6b6560;
+    --card: #eeeae0;
+    --border: #d5d0c5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem; align-items: center;
+    position: relative;
+  }
+  #home::before {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
+    background: var(--card);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--accent); padding: .3rem .8rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-bio {
+    font-size: 1.05rem; line-height: 1.75; color: var(--muted);
+    max-width: 480px; margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-contacts { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2.5rem; }
+  .hero-contacts a {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .88rem; color: var(--ink); text-decoration: none;
+    transition: color .2s;
+  }
+  .hero-contacts a:hover { color: var(--accent); }
+  .hero-contacts .icon {
+    width: 18px; height: 18px; flex-shrink: 0;
+    stroke: currentColor; fill: none; stroke-width: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--ink); color: var(--paper);
+    padding: .85rem 2rem; font-size: .85rem; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; transition: background .2s, color .2s;
+  }
+  .hero-cta:hover { background: var(--accent); }
+  .hero-img-wrap {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center;
+  }
+  .hero-img-frame {
+    width: 340px; height: 420px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-deco {
+    position: absolute; bottom: -16px; right: -16px;
+    width: 100px; height: 100px;
+    border: 3px solid var(--accent); z-index: -1;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: .72rem; font-weight: 500; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ink); color: var(--paper); }
+  #about .section-label { color: var(--accent); }
+  #about .section-title { color: var(--paper); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text { font-size: 1rem; line-height: 1.85; color: rgba(245,242,235,.7); font-weight: 300; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .edu-block { margin-top: 2rem; }
+  .edu-item {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.2rem; margin-bottom: 1.8rem;
+  }
+  .edu-year { font-size: .75rem; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+  .edu-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin: .2rem 0; }
+  .edu-detail { font-size: .88rem; color: rgba(245,242,235,.55); }
+  .skills-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .skill-pill {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: .65rem 1rem;
+    font-size: .85rem; font-weight: 400;
+    display: flex; align-items: center; gap: .6rem;
+    color: var(--paper);
+  }
+  .skill-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--paper); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .project-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s;
+    cursor: default;
+  }
+  .project-card:hover { transform: translateY(-4px); }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem; font-weight: 800;
+    color: var(--border); line-height: 1;
+    margin-bottom: 1.5rem; display: block;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: .8rem; line-height: 1.3;
+  }
+  .project-desc { font-size: .88rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.5rem; font-weight: 300; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+  .tech-tag {
+    font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--paper); border: 1px solid var(--border);
+    padding: .25rem .6rem; color: var(--muted);
+  }
+  .project-links { display: flex; gap: 1rem; }
+  .proj-link {
+    font-size: .78rem; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid var(--ink); padding-bottom: 1px;
+    transition: color .2s, border-color .2s;
+  }
+  .proj-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--card); }
+  .exp-empty {
+    border: 2px dashed var(--border);
+    padding: 3rem; text-align: center;
+    color: var(--muted); font-size: .95rem;
+  }
+  .exp-cta { margin-top: 1rem; font-style: italic; font-size: .85rem; }
+  .exp-placeholder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .exp-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    background: var(--paper);
+  }
+  .exp-period {
+    font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .5rem;
+  }
+  .exp-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; }
+  .exp-company { font-size: .88rem; color: var(--muted); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: .88rem; line-height: 1.7; color: var(--muted);
+    padding-left: 1rem; position: relative; font-weight: 300;
+  }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--paper); }
+  .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .cert-card {
+    background: var(--card); padding: 2rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .cert-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .4rem; }
+  .cert-issuer { font-size: .82rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); color: var(--paper); }
+  #contact .section-label { color: var(--accent); }
+  #contact .section-title { color: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contact-intro { font-size: 1rem; line-height: 1.85; color: rgba(245,242,235,.65); font-weight: 300; }
+  .contact-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-row { display: flex; align-items: center; gap: 1rem; }
+  .contact-row .cicon {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-row .cicon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .contact-row a, .contact-row span { font-size: .9rem; color: rgba(245,242,235,.8); text-decoration: none; }
+  .contact-row a:hover { color: var(--accent); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,242,235,.5); }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--paper);
+    padding: .85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { height: 120px; }
+  .form-btn {
+    background: var(--accent); color: var(--paper);
+    border: none; padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background .2s; align-self: flex-start;
+  }
+  .form-btn:hover { background: #a83420; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808; color: rgba(245,242,235,.35);
+    text-align: center; padding: 1.5rem 4rem;
+    font-size: .8rem; letter-spacing: .05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag   { animation: fadeUp .6s ease both; animation-delay: .1s; }
+  .hero-name  { animation: fadeUp .6s ease both; animation-delay: .25s; }
+  .hero-bio   { animation: fadeUp .6s ease both; animation-delay: .4s; }
+  .hero-contacts { animation: fadeUp .6s ease both; animation-delay: .5s; }
+  .hero-cta   { animation: fadeUp .6s ease both; animation-delay: .6s; }
+  .hero-img-wrap { animation: fadeUp .8s ease both; animation-delay: .3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #home { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    #home::before { display: none; }
+    .hero-img-wrap { display: none; }
+    .about-grid, .contact-grid, .exp-placeholder-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid, .cert-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .skills-wrap { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">MS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text">
+    <span class="hero-tag">Web Developer</span>
+    <h1 class="hero-name">Mohammed<br><span>Shahin</span></h1>
+    <p class="hero-bio">
+      Responsible and motivated web developer from Palakkad, Kerala — building full-stack web experiences with React, Next.js, Django, and PostgreSQL. Eager to contribute to dynamic teams and grow through real-world impact.
+    </p>
+    <div class="hero-contacts">
+      <a href="https://www.linkedin.com/in/mohammed-shahin-aba58937b/" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:+919061360355">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.13 2.24 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 90613 60355
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Mohammedshahin423@gmail.com" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Mohammedshahin423@gmail.com
+      </a>
+      <a href="https://github.com/Shahin-Vision?tab=overview&amp;from=2026-03-01&amp;to=2026-03-31" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub Profile
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Palakkad, Kerala
+      </a>
+    </div>
+    <a href="#contact" class="hero-cta">
+      Get In Touch
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-img-wrap">
+    <div style="position:relative;">
+      <div class="hero-img-frame">
+        <img src="images/WhatsApp%20Image%202026-04-07%20at%2010.14.54%20AM.jpeg" alt="Mohammed Shahin" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div class="hero-img-deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Background &<br>Education</h2>
+      <div class="about-text">
+        <p>I'm a self-driven web developer from Palakkad, Kerala with a passion for building clean, functional, and scalable web applications. My journey into tech began with curiosity and has grown into a hands-on portfolio of full-stack projects.</p>
+        <p>With a foundation in React, Django, and PostgreSQL, I love tackling real problems — from crafting e-commerce platforms to building analytics dashboards. I'm seeking my first professional role where I can grow fast and contribute meaningfully.</p>
+      </div>
+      <div class="edu-block">
+        <div class="edu-item">
+          <div class="edu-year">2023 – 2024</div>
+          <div class="edu-name">ITI — Industrial Training Institute</div>
+          <div class="edu-detail">Technical Trade Certification</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2020 – 2022</div>
+          <div class="edu-name">Pre-Degree — Biology Science</div>
+          <div class="edu-detail">Higher Secondary Education, Kerala</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 class="section-title">Skills &<br>Technologies</h2>
+      <div class="skills-wrap">
+        <div class="skill-pill"><span class="skill-dot"></span>React.js</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Next.js</div>
+        <div class="skill-pill"><span class="skill-dot"></span>TypeScript</div>
+        <div class="skill-pill"><span class="skill-dot"></span>JavaScript</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Python Django</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Python Flask</div>
+        <div class="skill-pill"><span class="skill-dot"></span>PostgreSQL</div>
+        <div class="skill-pill"><span class="skill-dot"></span>HTML & CSS</div>
+        <div class="skill-pill"><span class="skill-dot"></span>REST APIs</div>
+        <div class="skill-pill"><span class="skill-dot"></span>GitHub</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Bootstrap</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Project Mgmt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Selected Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-num">01</span>
+      <div class="project-title">E-Commerce Web Application</div>
+      <p class="project-desc">A full-stack e-commerce platform inspired by Amazon/Flipkart. Features product listing, search, cart management, and user authentication with a robust REST API backend.</p>
+      <div class="project-tech">
+        <span class="tech-tag">React.js</span>
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Django</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">Bootstrap</span>
+      </div>
+      <div class="project-links">
+        <a href="https://e-comm-pink-eta.vercel.app" class="proj-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-num">02</span>
+      <div class="project-title">Admin Dashboard with Analytics</div>
+      <p class="project-desc">A comprehensive admin panel for managing users, products, and orders. Includes analytics charts, detailed reports, secure authentication, and full REST API integration.</p>
+      <div class="project-tech">
+        <span class="tech-tag">React.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Django REST</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">Bootstrap</span>
+      </div>
+      <div class="project-links">
+        <a href="https://e-comm-n3x7.vercel.app" class="proj-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-num">03</span>
+      <div class="project-title">Page Router</div>
+      <p class="project-desc">A React application demonstrating client-side routing. Features dynamic page navigation, nested routes, and seamless component transitions without full page reloads.</p>
+      <div class="project-tech">
+        <span class="tech-tag">React.js</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="https://page-router-psi.vercel.app" class="proj-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Work History</h2>
+  <div class="exp-placeholder-grid">
+    <div class="exp-card">
+      <div class="exp-period">Open to Opportunities</div>
+      <div class="exp-role">Junior Web Developer</div>
+      <div class="exp-company">Seeking First Professional Role</div>
+      <ul class="exp-bullets">
+        <li>Ready to contribute to frontend and full-stack projects</li>
+        <li>Experience building production-ready applications from scratch</li>
+        <li>Comfortable with agile teams and fast-paced environments</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-period">2023 – 2024</div>
+      <div class="exp-role">ITI Technical Training</div>
+      <div class="exp-company">Industrial Training Institute, Kerala</div>
+      <ul class="exp-bullets">
+        <li>Completed structured technical curriculum with hands-on projects</li>
+        <li>Developed discipline and systematic problem-solving skills</li>
+        <li>Applied learning directly to independent web development projects</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Achievements</div>
+  <h2 class="section-title">Certifications &<br>Awards</h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">ITI Completion Certificate</div>
+      <div class="cert-issuer">Industrial Training Institute · 2024</div>
+      <div style="margin-top: 1rem;">
+        <a href="images/66800d1a6010544ba6dfb21d%20(1).pdf" class="proj-link" target="_blank" rel="noopener noreferrer">View Certificate</a>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚛️</div>
+      <div class="cert-name">React.js Development</div>
+      <div class="cert-issuer">Self-directed · Ongoing</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div class="cert-name">Python & Django Backend</div>
+      <div class="cert-issuer">Self-directed · Ongoing</div>
+    </div>
+  </div>
+  <p style="margin-top:2rem; font-size:.88rem; color:var(--muted); font-style:italic;">
+    * Update this section as you earn certifications from platforms like Coursera, Udemy, or freeCodeCamp.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="section-title">Let's Work<br>Together</h2>
+      <p class="contact-intro">I'm actively looking for my first professional web development role. Whether you have a project in mind or just want to connect — I'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.13 2.24 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <a href="tel:+919061360355">+91 90613 60355</a>
+        </div>
+        <div class="contact-row">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Mohammedshahin423@gmail.com" target="_blank" rel="noopener noreferrer">Mohammedshahin423@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <a href="https://www.linkedin.com/in/mohammed-shahin-aba58937b/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        </div>
+        <div class="contact-row">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </div>
+          <a href="https://github.com/Shahin-Vision?tab=overview&amp;from=2026-03-01&amp;to=2026-03-31" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="form-btn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Mohammed Shahin — Web Developer, Palakkad, Kerala
+</footer>
+
+<script>
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+
+  // Intersection observer for section reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .cert-card, .exp-card, .skill-pill').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+
+  // Form submit
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    try {
+      await fetch("https://formsubmit.co/ajax/Mohammedshahin423@gmail.com", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: "New Message from Portfolio website!"
+        })
+      });
+
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#2a7a3a';
+      setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; e.target.reset(); }, 4000);
+    } catch (error) {
+      btn.textContent = 'Error! Try Again.';
+      btn.style.background = '#c8402a';
+      setTimeout(() => { btn.textContent = originalText; btn.style.background = ''; }, 4000);
+    }
+  }
+</script>
+</body>
+</html>
